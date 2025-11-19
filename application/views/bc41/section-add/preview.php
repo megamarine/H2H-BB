@@ -1,0 +1,274 @@
+<div class="row">
+    <div class="col-md-12" style="height: 500px;overflow-y: auto;">
+        <table class="table table-bordered">
+            <tr>
+                <td colspan="2"><b>BC <?= $master['header']->KODE_DOKUMEN ?></b>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 20%;">Nomor Pengajuan</td>
+                <td><b><?= $master['header']->NOMOR_AJU ?></b></td>
+            </tr>
+            <tr>
+                <td style="width: 20%;">Tanggal Pengajuan</td>
+                <td><b><?= date('d-m-Y', strtotime($master['header']->TANGGAL_AJU)) ?></b></td>
+            </tr>
+            <tr>
+                <td style="vertical-align: top;">Kantor Pabean</td>
+                <td>
+                    <?= $master['header']->KODE_KANTOR . ' - ' . $master['header']->URAIAN_KANTOR ?>
+                </td>
+            </tr>
+            <tr>
+                <td>Tujuan Pengiriman</td>
+                <td><?= $master['header']->KODE_TUJUAN_PENGIRIMAN . ' - ' . $master['header']->URAIAN_TUJUAN_PENGIRIMAN ?></td>
+            </tr>
+            <tr>
+                <td style="width: 20%; vertical-align: top;" rowspan="4">Pengusaha TPB</td>
+                <td style="height: 30px;"><?= !empty($master['entitas'][3][0]->NOMOR_IDENTITAS) ? $master['entitas'][3][0]->NOMOR_IDENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][3][0]->NAMA_ENTITAS) ? $master['entitas'][3][0]->NAMA_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][3][0]->ALAMAT_ENTITAS) ? $master['entitas'][3][0]->ALAMAT_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][3][0]->NOMOR_IJIN_ENTITAS) ? $master['entitas'][3][0]->NOMOR_IJIN_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="width: 20%; vertical-align: top;" rowspan="3">Penerima Barang</td>
+                <td style="height: 30px;"><?= !empty($master['entitas'][8][0]->NOMOR_IDENTITAS) ? $master['entitas'][8][0]->NOMOR_IDENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][8][0]->NAMA_ENTITAS) ? $master['entitas'][8][0]->NAMA_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][8][0]->ALAMAT_ENTITAS) ? $master['entitas'][8][0]->ALAMAT_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="width: 20%; vertical-align: top;" rowspan="3">Pemilik Barang</td>
+                <td style="height: 30px;"><?= !empty($master['entitas'][7][0]->NOMOR_IDENTITAS) ? $master['entitas'][7][0]->NOMOR_IDENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][7][0]->NAMA_ENTITAS) ? $master['entitas'][7][0]->NAMA_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td style="height: 30px;"><?= !empty($master['entitas'][7][0]->ALAMAT_ENTITAS) ? $master['entitas'][7][0]->ALAMAT_ENTITAS : '' ?></td>
+            </tr>
+            <tr>
+                <td>Dokumen Pelengkap</td>
+                <td>
+                    <?php
+                    $x = 1;
+                    foreach ($master['dokumen'] as $key => $value) {
+                        echo $x++ . '. ' . $value->URAIAN_DOKUMEN . ' - ' . $value->NOMOR_DOKUMEN  . ' Tgl. ' . date('d M Y', strtotime($value->TANGGAL_DOKUMEN)) . ' <br>';
+                    }
+                    ?>
+                </td>
+            </tr>
+            <tr>
+                <td>Pengangkut</td>
+                <td>
+                    1. Jenis Pengangkut : <?= !empty($master['pengangkut']->NAMA_PENGANGKUT) ? $master['pengangkut']->NAMA_PENGANGKUT : '' ?> <br>
+                    2. Nomor Polisi : <?= !empty($master['pengangkut']->NOMOR_PENGANGKUT) ?  $master['pengangkut']->NOMOR_PENGANGKUT : '' ?> </td>
+            </tr>
+            <tr>
+                <td>Peti Dan Kemasan</td>
+                <td>
+                    <?php
+                    foreach ($master['kemasan'] as $key => $value) {
+                        echo  $value->JUMLAH_KEMASAN . ' - ' . $value->KODE_KEMASAN . ' <br>';
+                    }
+                    ?>
+                </td>
+            </tr>
+            <tr>
+                <td>Harga Penyerahan</td>
+                <td><?= number_format($master['header']->HARGA_PENYERAHAN, 2) ?></td>
+            </tr>
+            <tr>
+                <td>Dasar Pengenaan Pajak</td>
+                <td><?= number_format($master['header']->DASAR_PENGENAAN_PAJAK, 2) ?></td>
+            </tr>
+            <tr>
+                <td>Tarif Pajak</td>
+                <td><?= number_format($master['header']->TARIF_PPN_PAJAK, 2) ?></td>
+            </tr>
+            <tr>
+                <td>Nilai PPN</td>
+                <td><?= number_format($master['header']->PPN_PAJAK, 2) ?></td>
+            </tr>
+            <tr>
+                <td>Volume (m3)</td>
+                <td><?= $master['header']->VOLUME ?></td>
+            </tr>
+            <tr>
+                <td>Berat Kotor (Kg)</td>
+                <td><?= $master['header']->BRUTO ?></td>
+            </tr>
+            <tr>
+                <td>Berat Bersih (Kg)</td>
+                <td><?= $master['header']->NETTO ?></td>
+            </tr>
+            <tr>
+                <td>Cara Bayar</td>
+                <td>BANK</td>
+            </tr>
+            <tr>
+                <td>Wajib Bayar</td>
+                <td><?= $master['header']->NOMOR_IDENTITAS ?></td>
+            </tr>
+            <tr>
+                <td>Nomor Bukti Bayar</td>
+                <td><?= $master['header']->NOMOR_BUKTI_BAYAR ?></td>
+            </tr>
+            <tr>
+                <td>Tanggal Bukti Bayar</td>
+                <td><?= date('d-m-Y', strtotime($master['header']->TANGGAL_BUKTI_BAYAR)) ?></td>
+            </tr>
+        </table>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <td colspan="4">
+                        Barang
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Seri
+                    </td>
+                    <td>
+                        - HS <br> -Uraian
+                    </td>
+                    <td>
+                        - Jumlah Jenis Satuan <br>
+                        - Berat Bersih (Kg) <br>
+                        - Volume (m3)
+                    </td>
+                    <td>
+                        - Nilai CIF <br>
+                        - Harga Penyerahan <br>
+                        - Harga Perolehan <br>
+                        - Nilai Penggantian/Nilai Jasa
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                foreach ($master['barang'] as $key => $value) : ?>
+                    <tr>
+                        <td><?= $value->SERI_BARANG ?></td>
+                        <td>
+                            - <?= $value->HS ?> <br>
+                            - <?= $value->URAIAN ?>
+                        </td>
+                        <td>
+                            - <?= $value->JUMLAH_SATUAN . ' - ' . $value->KODE_SATUAN ?> <br>
+                            - <?= $value->NETTO ?> <br>
+                            - <?= $value->VOLUME ?>
+                        </td>
+                        <td>
+                            - <?= number_format($value->CIF, 2) ?> <br>
+                            - <?= number_format($value->HARGA_PENYERAHAN, 2) ?> <br>
+                            - <?= number_format($value->HARGA_PEROLEHAN, 2) ?> <br>
+                            - <?= number_format($value->NILAI_JASA, 2) ?>
+                        </td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <td colspan="6">
+                        Bahan Baku
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Seri
+                    </td>
+                    <td>
+                        - Kode Kantor <br>
+                        - No/Tgl Daftar
+                    </td>
+                    <td>
+                        - HS <br> -Uraian
+                    </td>
+                    <td>
+                        - Jumlah<br>
+                        - Satuan
+                    </td>
+                    <td>
+                        - Nilai CIF <br>
+                        - Harga Penyerahan <br>
+                        - Nilai Penggantian/Nilai Jasa
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <?php
+                foreach ($master['bahanbaku'] as $key => $value) : ?>
+                    <tr>
+                        <td><?= $value->SERI_BARANG . '.' . $value->SERI_BAHAN_BAKU ?></td>
+                        <td>
+                            - <?= $value->KODE_KANTOR_ASAL ?> <br>
+                            - <?= $value->KODE_DOKUMEN_ASAL . ' / ' . $value->NOMOR_DAFTAR_ASAL ?><br>
+                            <?= date('d-m-Y', strtotime($value->TANGGAL_DAFTAR_ASAL)) ?>
+                        </td>
+                        <td>
+                            - <?= $value->HS ?> <br>
+                            - <?= $value->URAIAN ?>
+                        </td>
+                        <td>
+                            - <?= $value->JUMLAH_SATUAN ?> <br>
+                            - <?= $value->KODE_SATUAN ?> <br>
+                        </td>
+                        <td>
+                            - <?= number_format($value->CIF, 2) ?> <br>
+                            - <?= number_format($value->HARGA_PENYERAHAN, 2) ?> <br>
+                            - <?= number_format($value->NILAI_JASA, 2) ?> <br>
+                        </td>
+                    </tr>
+                <?php endforeach ?>
+            </tbody>
+        </table>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <td colspan="4">Pengesahan</td>
+                </tr>
+                <tr>
+                    <td>
+                        Tempat
+                    </td>
+                    <td>
+                        Tanggal
+                    </td>
+                    <td>
+                        Nama
+                    </td>
+                    <td>
+                        Jabatan
+                    </td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><?= $master['header']->KOTA_TTD ?></td>
+                    <td> <?= !empty($master['header']->TANGGAL_TTD) ? date('d-m-Y', strtotime($master['header']->TANGGAL_TTD)) : '' ?></td>
+                    <td> <?= $master['header']->NAMA_TTD ?></td>
+                    <td> <?= $master['header']->JABATAN_TTD ?></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <?php
+    if (user()->API_ACCESS == 1) : ?>
+        <div class="col-md-12" style="padding-top: 10px;">
+            <button class="btn btn-primary btn-sm btn-block" id="kirim-dokumen">Kirim Dokumen</button>
+        </div>
+    <?php endif ?>
+</div>
